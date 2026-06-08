@@ -71,7 +71,7 @@ with st.sidebar:
             pp["date"] = st.date_input("날짜", value=pp["date"], key=f"pp_date_{i}", label_visibility="collapsed")
             pp["amount_man"] = st.number_input(
                 "금액 (만원)", min_value=1, max_value=int(principal_man),
-                value=int(pp["amount_man"]), step=500,
+                value=min(int(pp["amount_man"]), int(principal_man)), step=500,
                 key=f"pp_amt_{i}", label_visibility="collapsed",
                 help="예: 5,000만원 = 5000"
             )
